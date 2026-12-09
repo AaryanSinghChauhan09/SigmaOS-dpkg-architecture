@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-architecture
 - **Description:** dpkg-architecture-compatible Debian architecture variable tool
-- **Implementation:** Rust crate — 3 source file(s), ~3545 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~3547 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** dpkg-architecture: Debian arch variable tool (4 minutes ago)
+- **Last commit:** wildcard_match: split os-arch patterns at first '-', not last (50 seconds ago)
 - **Working tree:** clean
 
 ## Connection status
