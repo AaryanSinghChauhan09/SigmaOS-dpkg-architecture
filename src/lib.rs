@@ -1201,6 +1201,23 @@ fn vstr(v: &HashMap<String, Option<String>>, k: &str, file: &str, line: u32) -> 
     }
 }
 
+/// Return the native Debian host architecture string (e.g., `"amd64"`).
+pub fn native_arch() -> Result<String, String> {
+    let t = tables("dpkg-architecture");
+    let arch = raw_host_arch("dpkg-architecture", t);
+    if arch.is_empty() {
+        Err("unable to determine host architecture".to_string())
+    } else {
+        Ok(arch)
+    }
+}
+
+/// Match a Debian architecture wildcard pattern `pat` against `arch`.
+pub fn wildcard_match(pat: &str, arch: &str) -> bool {
+    let t = tables("dpkg-architecture");
+    debarch_is(t, Some(arch), Some(pat))
+}
+
 pub fn run(args_in: &[String], argv0: &str) -> i32 {
     let prog = progname(argv0);
     let file = script_path(argv0);
