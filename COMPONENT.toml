@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-architecture"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-architecture-compatible Debian architecture variable tool"
+upstream = []
+
+[contract]
+provides = ["dpkg-architecture", "sigmaos-dpkg-architecture"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "-c command execution env, DEB_*_GNU_TYPE reverse lookup edge cases"
