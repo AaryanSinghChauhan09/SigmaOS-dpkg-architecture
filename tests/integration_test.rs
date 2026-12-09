@@ -72,6 +72,19 @@ fn query_equal_is_and_list_known() {
     assert!(n > 200, "known arches: {}", n);
     let w = bin().arg("-W").arg("linux-any").arg("-L").output().unwrap();
     assert!(String::from_utf8_lossy(&w.stdout).lines().count() < n);
+    // hyphenated arch names: wildcard arch part may itself contain '-'
+    let w2 = bin()
+        .arg("-W")
+        .arg("any-kfreebsd-amd64")
+        .arg("-L")
+        .output()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8_lossy(&w2.stdout)
+            .lines()
+            .collect::<Vec<_>>(),
+        vec!["kfreebsd-amd64"]
+    );
 }
 
 #[test]

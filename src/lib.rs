@@ -63,7 +63,9 @@ pub fn wildcard_match(pattern: &str, name: &str) -> bool {
     if let Some(os) = pattern.strip_suffix("-any") {
         return info.os == os;
     }
-    if let Some((os_part, arch_part)) = pattern.rsplit_once('-') {
+    // `<os>-<arch>`: split at the FIRST '-' — the arch part may itself
+    // contain '-' (e.g. `any-kfreebsd-amd64`, `linux-uclibc-linux-armel`).
+    if let Some((os_part, arch_part)) = pattern.split_once('-') {
         if arch_info(arch_part).is_ok() {
             return name == arch_part && (os_part == "any" || os_part == info.os);
         }
