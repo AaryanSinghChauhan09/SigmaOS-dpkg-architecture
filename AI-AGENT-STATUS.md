@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-architecture
 - **Description:** dpkg-architecture-compatible Debian architecture variable tool
-- **Implementation:** Rust crate — 3 source file(s), ~3547 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~4785 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** Rewrite as faithful port of real dpkg-architecture 1.22.6 (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
