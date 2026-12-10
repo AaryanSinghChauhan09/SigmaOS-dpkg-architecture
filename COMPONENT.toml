@@ -3,6 +3,7 @@ name = "SigmaOS-dpkg-architecture"
 tier = 2
 stability = "beta"
 language = "rust"
+description = "Resolves build, host, and target architecture names, GNU tuples, and multiarch paths"
 description = "dpkg-architecture-compatible Debian architecture variable tool"
 upstream = []
 
@@ -12,5 +13,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test"
+test_evidence = "Six integration tests plus cargo fmt, offline cargo test, and Clippy checks; public mapping helpers are consumed by SigmaOS-dpkg-shlibs"
 next_milestone = "-c command execution env, DEB_*_GNU_TYPE reverse lookup edge cases"

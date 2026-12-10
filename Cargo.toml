@@ -3,7 +3,7 @@ name = "sigmaos-dpkg-architecture"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "dpkg-architecture-compatible Debian architecture variable tool"
+description = "SigmaOS architecture triplet and build-variable resolver"
 
 [lib]
 name = "sigmaos_dpkg_architecture"

@@ -1218,6 +1218,75 @@ pub fn wildcard_match(pat: &str, arch: &str) -> bool {
     debarch_is(t, Some(arch), Some(pat))
 }
 
+// ---------------------------------------------------------------------
+// Public architecture helpers for sibling components.
+// ---------------------------------------------------------------------
+
+/// `get_build_arch` — non-empty `DEB_BUILD_ARCH` else raw build arch.
+pub fn get_build_arch() -> String {
+    match std::env::var("DEB_BUILD_ARCH") {
+        Ok(v) if !v.is_empty() => v,
+        _ => raw_build_arch("dpkg-architecture"),
+    }
+}
+
+/// `get_host_arch` — non-empty `DEB_HOST_ARCH` else raw host arch.
+pub fn get_host_arch() -> String {
+    match std::env::var("DEB_HOST_ARCH") {
+        Ok(v) if !v.is_empty() => v,
+        _ => {
+            let t = tables("dpkg-architecture");
+            raw_host_arch("dpkg-architecture", t)
+        }
+    }
+}
+
+/// Map an architecture name to its GNU triplet.
+pub fn arch_to_gnutriplet(arch: &str) -> Option<String> {
+    let t = tables("dpkg-architecture");
+    debarch_to_gnutriplet(t, arch)
+}
+
+/// Map an architecture name to its multiarch directory name.
+pub fn arch_to_multiarch(arch: &str) -> Option<String> {
+    let t = tables("dpkg-architecture");
+    debarch_to_multiarch(t, arch)
+}
+
+/// Map a GNU triplet to its multiarch directory name.
+pub fn gnu_to_multiarch(gnu: &str) -> Option<String> {
+    gnutriplet_to_multiarch(Some(gnu))
+}
+
+/// Return ABI attributes, when the architecture defines them.
+pub fn arch_abiattrs(arch: &str) -> (Option<String>, Option<String>) {
+    let t = tables("dpkg-architecture");
+    debarch_to_abiattrs(t, arch).unwrap_or((None, None))
+}
+
+/// Check whether an architecture matches a positive or negated filter list.
+/// A single leading `!` negates an entry; first decisive match wins.
+pub fn arch_is_concerned(host_arch: &str, arches: &[String]) -> bool {
+    let t = tables("dpkg-architecture");
+    let mut seen_arch = false;
+    for arch in arches {
+        let a = arch.to_lowercase();
+        if let Some(not_arch) = a.strip_prefix('!') {
+            if debarch_is(t, Some(host_arch), Some(not_arch)) {
+                seen_arch = false;
+                break;
+            }
+            // !arch includes by default all other arches unless they
+            // also appear in a !otherarch
+            seen_arch = true;
+        } else if debarch_is(t, Some(host_arch), Some(&a)) {
+            seen_arch = true;
+            break;
+        }
+    }
+    seen_arch
+}
+
 pub fn run(args_in: &[String], argv0: &str) -> i32 {
     let prog = progname(argv0);
     let file = script_path(argv0);

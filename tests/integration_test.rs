@@ -1,3 +1,6 @@
+use sigmaos_dpkg_architecture::{
+    arch_is_concerned, arch_to_gnutriplet, arch_to_multiarch, gnu_to_multiarch,
+};
 use std::process::Command;
 
 fn bin() -> Command {
@@ -125,4 +128,30 @@ fn host_type_resolves_arch() {
         .output()
         .unwrap();
     assert!(!bad.status.success());
+}
+
+#[test]
+fn public_architecture_helpers_share_the_tool_tables() {
+    assert_eq!(
+        arch_to_gnutriplet("amd64").as_deref(),
+        Some("x86_64-linux-gnu")
+    );
+    assert_eq!(
+        arch_to_multiarch("arm64").as_deref(),
+        Some("aarch64-linux-gnu")
+    );
+    assert_eq!(
+        gnu_to_multiarch("x86_64-linux-gnu").as_deref(),
+        Some("x86_64-linux-gnu")
+    );
+}
+
+#[test]
+fn architecture_concern_rules_apply_negative_patterns() {
+    assert!(arch_is_concerned("amd64", &["!arm64".into()]));
+    assert!(!arch_is_concerned("arm64", &["!arm64".into()]));
+    assert!(arch_is_concerned(
+        "arm64",
+        &["!amd64".into(), "arm64".into()]
+    ));
 }
