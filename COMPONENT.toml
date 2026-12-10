@@ -4,8 +4,6 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Resolves build, host, and target architecture names, GNU tuples, and multiarch paths"
-description = "dpkg-architecture-compatible Debian architecture variable tool"
-upstream = []
 
 [contract]
 provides = ["dpkg-architecture", "sigmaos-dpkg-architecture"]
