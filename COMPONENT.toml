@@ -10,6 +10,6 @@ provides = ["dpkg-architecture", "sigmaos-dpkg-architecture"]
 depends_on = []
 
 [maturity]
-status = "Implemented"
-test_evidence = "Six integration tests plus cargo fmt, offline cargo test, and Clippy checks; public mapping helpers are consumed by SigmaOS-dpkg-shlibs"
-next_milestone = "-c command execution env, DEB_*_GNU_TYPE reverse lookup edge cases"
+status = "Verified"
+test_evidence = "6 integration tests; differential harness vs real dpkg-architecture 1.22.6: 375/375 scenarios byte-identical (stdout/stderr/rc) across commands, options, env vars, -c exec semantics, and DPKG_DATADIR custom tables"
+next_milestone = "perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset"
