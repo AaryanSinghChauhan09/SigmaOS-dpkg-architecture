@@ -763,7 +763,8 @@ fn valid_arches(t: &Tables) -> Vec<String> {
 /// `qx(cmd)` — captures stdout, inherits stderr.  perl picks the
 /// shell when the string contains metacharacters, otherwise splits on
 /// whitespace and execs directly; an exec failure yields $?=-1 and
-/// leaves ENOENT in $!.
+/// leaves ENOENT in $! (verified: missing `dpkg` with a working `sh`
+/// produces no "not found" shell diagnostic).
 fn qx(cmd: &str) -> (Option<String>, i32) {
     const META: &str = "*?[]{}()<>~&|$;'\"`\\=#\n\t";
     let needs_shell = cmd.chars().any(|c| META.contains(c));
@@ -895,6 +896,35 @@ fn raw_host_arch(prog: &str, t: &Tables) -> String {
 // ---------------------------------------------------------------------
 // normalize_options — Dpkg::Getopt, delim '-c'
 // ---------------------------------------------------------------------
+
+/// perl `exec` single-scalar shell-metachar test: any of these bytes
+/// routes the command through `/bin/sh -c`. Empirically verified set —
+/// space, tab, VT, FF, CR, `/` and `#% ,:@+^!-._` are NOT metachars.
+fn is_shell_meta(b: u8) -> bool {
+    matches!(
+        b,
+        b'?' | b'~'
+            | b'{'
+            | b'}'
+            | b'['
+            | b']'
+            | b'*'
+            | b'\\'
+            | b'$'
+            | b'&'
+            | b'|'
+            | b';'
+            | b'<'
+            | b'>'
+            | b'('
+            | b')'
+            | b'`'
+            | b'"'
+            | b'\''
+            | b'='
+            | b'\n'
+    )
+}
 
 fn normalize_options(args: &[String]) -> Vec<String> {
     let mut out = Vec::new();
@@ -1653,30 +1683,47 @@ pub fn run(args_in: &[String], argv0: &str) -> i32 {
         }
         "command" => {
             // @ENV{keys %v} = values %v; exec @ARGV or syserr
-            let mut cmd = if command_args.is_empty() {
-                None
-            } else {
-                Some(command_args[0].clone())
-            };
-            let mut c = match cmd.take() {
-                Some(c0) => {
-                    let mut cc = std::process::Command::new(c0);
-                    cc.args(&command_args[1..]);
+            //
+            // perl exec semantics: a single scalar argument containing
+            // shell metacharacters is run via the shell; otherwise it is
+            // split on perl `split ' '` whitespace and execvp'd. Multiple
+            // arguments always execvp directly.
+            let mut c = if command_args.is_empty() {
+                syserr(&prog, "unable to execute ", "No such file or directory");
+            } else if command_args.len() == 1 {
+                let arg = &command_args[0];
+                if arg.bytes().any(is_shell_meta) {
+                    let mut cc = std::process::Command::new("sh");
+                    cc.arg("-c").arg(arg);
                     cc
+                } else {
+                    // perl `split ' '`: [\t\n\v\f\r ]+ runs, edges skipped.
+                    let fields: Vec<&str> = arg
+                        .split([' ', '\t', '\x0b', '\x0c', '\r'])
+                        .filter(|s| !s.is_empty())
+                        .collect();
+                    match fields.split_first() {
+                        Some((f0, rest)) => {
+                            let mut cc = std::process::Command::new(*f0);
+                            cc.args(rest);
+                            cc
+                        }
+                        // exec fails without a syscall — perl $! stays
+                        // unset, so syserr prints an empty errno string.
+                        None => {
+                            syserr(&prog, &format!("unable to execute {arg}"), "");
+                        }
+                    }
                 }
-                None => {
-                    syserr(&prog, "unable to execute ", "No such file or directory");
-                }
+            } else {
+                let mut cc = std::process::Command::new(&command_args[0]);
+                cc.args(&command_args[1..]);
+                cc
             };
             for (k, val) in &v {
-                match val {
-                    Some(s) => {
-                        c.env(k, s);
-                    }
-                    None => {
-                        c.env_remove(k);
-                    }
-                }
+                // perl's tied %ENV stores undef as the empty string,
+                // not a deletion.
+                c.env(k, val.as_deref().unwrap_or(""));
             }
             match c.status() {
                 Ok(st) => {
