@@ -43,3 +43,7 @@ cargo fmt --check
   architecture-filter lookups for sibling components.
 - Keep the implementation table-driven; do not duplicate architecture
   mappings in consumer repositories.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-architecture-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
