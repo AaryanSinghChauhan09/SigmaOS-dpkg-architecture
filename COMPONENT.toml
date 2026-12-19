@@ -11,5 +11,5 @@ depends_on = []
 
 [maturity]
 status = "Verified"
-test_evidence = "6 integration tests; differential harness vs real dpkg-architecture 1.22.6: 375/375 scenarios byte-identical (stdout/stderr/rc) across commands, options, env vars, -c exec semantics, and DPKG_DATADIR custom tables"
+test_evidence = "6 integration tests; differential harness vs real dpkg-architecture 1.22.6: 375/375 scenarios byte-identical (stdout/stderr/rc) across commands, options, env vars, -c exec semantics, and DPKG_DATADIR custom tables; tests/build-deb.sh PASS"
 next_milestone = "perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset"
