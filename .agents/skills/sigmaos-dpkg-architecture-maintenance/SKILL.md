@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-architecture-maintenance
-description: Maintain SigmaOS-dpkg-architecture (system): Resolves build, host, and target architecture names, GNU tuples, and multiarch paths
+description: "Maintain SigmaOS-dpkg-architecture (system): Resolves build, host, and target architecture names, GNU tuples, and multiarch paths"
 ---
 
 # SigmaOS-dpkg-architecture Maintenance & Parity Skill
