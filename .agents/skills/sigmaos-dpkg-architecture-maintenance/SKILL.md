@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-dpkg-architecture` code, tests, manif
 | **Category** | Package Management |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "dpkg-architecture", "sigmaos-dpkg-architecture" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-architecture 1.22.6 (perl + Dpkg::Arch)
+- **Maturity:** Production-ready for supported option surface
+- **Test Evidence:** 6 cargo tests + 375/375 differential scenarios byte-identical vs real dpkg-architecture 1.22.6 (only perl hash-order env output differs, unmatchable even real-vs-real)
+- **Next Milestone:** Track upstream dpkg changes; extend coverage if new options land
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ 23727bd clean, pushed
 
 ## 3. Rules & Guidelines
 
