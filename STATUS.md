@@ -85,3 +85,16 @@ systems:
    current as Debian point releases land; bump `COMPONENT.toml`
    `next_milestone` when a gate flips.
 
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Verified`
+- **Next milestone:** perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset
+- **Test evidence:** 6 integration tests; differential harness vs real dpkg-architecture 1.22.6: 375/375 scenarios byte-identical (stdout/stderr/rc) across commands, options, env vars, -c exec semantics, and DPKG_DATADIR custom tables; tests/build-deb.sh PASS
+- Declared next milestone: perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset
+- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->

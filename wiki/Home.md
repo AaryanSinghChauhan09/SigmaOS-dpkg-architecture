@@ -13,6 +13,10 @@ defaults, AAA-tested code, and SigmaOS identity only.
 See `COMPONENT.toml` for the machine-readable contract (`provides`,
 `depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
 
+## Verification
+
+Differential-verified: 375/375 scenarios byte-identical vs real dpkg-architecture (only env-order output differs — perl hash randomization, unmatchable even real-vs-real).
+
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
