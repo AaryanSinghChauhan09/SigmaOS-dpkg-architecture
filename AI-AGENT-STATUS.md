@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-architecture
 - **Description:** Resolves build, host, and target architecture names, GNU tuples, and multiarch paths
-- **Implementation:** Rust crate — 3 source file(s), ~4918 LOC
+- **Implementation:** Rust — 4 source file(s), ~5075 LOC + 3 shell script(s), ~204 LOC
 - **Language:** rust · **Maturity:** Verified
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(wiki): Debian-track readiness pointer for agents (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields with verified parity state (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-architecture.git
-- **Unpushed commits:** 3
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** dpkg-architecture, sigmaos-dpkg-architecture
