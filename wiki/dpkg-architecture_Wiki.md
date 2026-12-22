@@ -6,7 +6,7 @@ Resolves build, host, and target architecture names, GNU tuples, and multiarch p
 
 SigmaOS-dpkg-architecture is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-architecture` `sigmaos-dpkg-architecture`
+**Provides:** `dpkg-architecture`, `sigmaos-dpkg-architecture`
 
 **Depends on:** (none)
 
