@@ -42,5 +42,5 @@ it cannot collide with the corresponding Debian package.
 
 ## See Also
 
-- [SigmaOS-dpkg-shlibs](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs)
+- [SigmaOS-dpkg-shlibs](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs) — Inspects ELF objects, resolves shared-library paths, and parses symbol metadata
 - [SigmaOS component registry](https://github.com/AaryanSinghChauhan09/SigmaOS-meta/blob/main/COMPONENTS.toml)
