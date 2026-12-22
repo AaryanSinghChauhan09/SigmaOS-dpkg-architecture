@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** dpkg-architecture-compatible Debian architecture variable tool
+- **Description:** Resolves build, host, and target architecture names, GNU tuples, and multiarch paths
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-dpkg-architecture` · Version `0.1.0` · Kind `component` · Category `unclassified`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

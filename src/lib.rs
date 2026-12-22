@@ -661,7 +661,7 @@ fn debarch_to_multiarch(t: &Tables, arch: &str) -> Option<String> {
 }
 
 /// `debarch_eq($a,$b)` — perl arg names $a/$b, warns at line 546.
-fn debarch_eq(t: &Tables, a: Option<&str>, b: Option<&str>) -> bool {
+fn debarch_eq_t(t: &Tables, a: Option<&str>, b: Option<&str>) -> bool {
     // ($a eq $b) — each undef operand warns, in order
     if a.is_none() {
         uninit(ARCH_PM, "a", "string eq", 546);
@@ -683,7 +683,7 @@ fn debarch_eq(t: &Tables, a: Option<&str>, b: Option<&str>) -> bool {
 }
 
 /// `debwildcard_to_debtuple($arch)` — arg named $arch, split at line 490.
-fn debwildcard_to_debtuple(t: &Tables, arch: Option<&str>) -> DebTuple {
+fn debwildcard_to_debtuple_t(t: &Tables, arch: Option<&str>) -> DebTuple {
     let Some(a) = arch else {
         uninit(ARCH_PM, "arch", "split", 490);
         return Vec::new();
@@ -711,7 +711,7 @@ fn debwildcard_to_debtuple(t: &Tables, arch: Option<&str>) -> DebTuple {
 
 /// `debarch_is($real,$alias)` — warns at lines 567 (eq ×2) and via
 /// debwildcard_to_debtuple line 490 (split).
-fn debarch_is(t: &Tables, real: Option<&str>, alias: Option<&str>) -> bool {
+fn debarch_is_t(t: &Tables, real: Option<&str>, alias: Option<&str>) -> bool {
     // ($alias eq $real or $alias eq 'any')
     if alias.is_none() {
         uninit(ARCH_PM, "alias", "string eq", 567);
@@ -731,7 +731,7 @@ fn debarch_is(t: &Tables, real: Option<&str>, alias: Option<&str>) -> bool {
         return true;
     }
     let r = real.map(|x| debarch_to_debtuple(t, x)).unwrap_or_default();
-    let a = debwildcard_to_debtuple(t, alias);
+    let a = debwildcard_to_debtuple_t(t, alias);
     if r.len() != 4 || a.len() != 4 {
         return false;
     }
@@ -1245,7 +1245,7 @@ pub fn native_arch() -> Result<String, String> {
 /// Match a Debian architecture wildcard pattern `pat` against `arch`.
 pub fn wildcard_match(pat: &str, arch: &str) -> bool {
     let t = tables("dpkg-architecture");
-    debarch_is(t, Some(arch), Some(pat))
+    debarch_is_t(t, Some(arch), Some(pat))
 }
 
 // ---------------------------------------------------------------------
@@ -1288,6 +1288,58 @@ pub fn gnu_to_multiarch(gnu: &str) -> Option<String> {
     gnutriplet_to_multiarch(Some(gnu))
 }
 
+/// `debarch_eq($a, $b)` — Debian architecture equality (tuple compare).
+pub fn debarch_eq(a: &str, b: &str) -> bool {
+    let t = tables("dpkg-architecture");
+    debarch_eq_t(t, Some(a), Some(b))
+}
+
+/// `debarch_is($real, $alias)` — wildcard architecture match.
+pub fn debarch_is(real: &str, alias: &str) -> bool {
+    let t = tables("dpkg-architecture");
+    debarch_is_t(t, Some(real), Some(alias))
+}
+
+/// `debarch_is_wildcard($arch)` — true for `any`-containing patterns.
+pub fn debarch_is_wildcard(arch: &str) -> bool {
+    if arch == "all" {
+        return false;
+    }
+    let t = tables("dpkg-architecture");
+    let tup = debwildcard_to_debtuple_t(t, Some(arch));
+    tup.len() == 4 && tup.iter().any(|p| p == "any")
+}
+
+/// `debarch_is_illegal($arch, %opts)` — `positive` rejects `!`-negated.
+pub fn debarch_is_illegal(arch: &str, positive: bool) -> bool {
+    fn legal_body(s: &str) -> bool {
+        let mut c = s.chars();
+        match c.next() {
+            Some(c) if c.is_ascii_alphanumeric() => {}
+            _ => return false,
+        }
+        c.all(|c| c.is_ascii_alphanumeric() || c == '-')
+    }
+    if positive {
+        !legal_body(arch)
+    } else {
+        // ^!?[a-zA-Z0-9][a-zA-Z0-9-]*$ — at most one leading '!'.
+        let body = arch.strip_prefix('!').unwrap_or(arch);
+        !legal_body(body)
+    }
+}
+
+/// `debarch_list_parse($arch_list)` — split on space, validate each.
+pub fn debarch_list_parse(arch_list: &str) -> Result<Vec<String>, String> {
+    let list: Vec<String> = arch_list.split(' ').map(|s| s.to_string()).collect();
+    for arch in &list {
+        if debarch_is_illegal(arch, false) {
+            return Err(format!("'{arch}' is not a legal architecture"));
+        }
+    }
+    Ok(list)
+}
+
 /// Return ABI attributes, when the architecture defines them.
 pub fn arch_abiattrs(arch: &str) -> (Option<String>, Option<String>) {
     let t = tables("dpkg-architecture");
@@ -1302,14 +1354,14 @@ pub fn arch_is_concerned(host_arch: &str, arches: &[String]) -> bool {
     for arch in arches {
         let a = arch.to_lowercase();
         if let Some(not_arch) = a.strip_prefix('!') {
-            if debarch_is(t, Some(host_arch), Some(not_arch)) {
+            if debarch_is_t(t, Some(host_arch), Some(not_arch)) {
                 seen_arch = false;
                 break;
             }
             // !arch includes by default all other arches unless they
             // also appear in a !otherarch
             seen_arch = true;
-        } else if debarch_is(t, Some(host_arch), Some(&a)) {
+        } else if debarch_is_t(t, Some(host_arch), Some(&a)) {
             seen_arch = true;
             break;
         }
@@ -1673,12 +1725,12 @@ pub fn run(args_in: &[String], argv0: &str) -> i32 {
         }
         "equal" => {
             let host = v.get("DEB_HOST_ARCH").and_then(|x| x.clone());
-            let eq = debarch_eq(t, host.as_deref(), req_eq_arch.opt());
+            let eq = debarch_eq_t(t, host.as_deref(), req_eq_arch.opt());
             return if eq { 0 } else { 1 };
         }
         "is" => {
             let host = v.get("DEB_HOST_ARCH").and_then(|x| x.clone());
-            let m = debarch_is(t, host.as_deref(), req_is_arch.opt());
+            let m = debarch_is_t(t, host.as_deref(), req_is_arch.opt());
             return if m { 0 } else { 1 };
         }
         "command" => {
@@ -1794,7 +1846,7 @@ pub fn run(args_in: &[String], argv0: &str) -> i32 {
                 }
                 // next if $req_match_wildcard and not debarch_is($arch, $req_match_wildcard);
                 if req_match_wildcard.truthy()
-                    && !debarch_is(t, Some(&arch), req_match_wildcard.opt())
+                    && !debarch_is_t(t, Some(&arch), req_match_wildcard.opt())
                 {
                     continue;
                 }
