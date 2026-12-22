@@ -3,7 +3,7 @@ name = "sigmaos-dpkg-architecture"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS architecture triplet and build-variable resolver"
+description = "Resolves build, host, and target architecture names, GNU tuples, and multiarch paths"
 
 [lib]
 name = "sigmaos_dpkg_architecture"
