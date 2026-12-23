@@ -40,6 +40,12 @@ it cannot collide with the corresponding Debian package.
 `tests/build-deb.sh` verifies the package. Flags: `--debug`,
 `--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
 
+## What's next
+
+- Declared next milestone: perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset
+- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-dpkg-shlibs](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs) — Inspects ELF objects, resolves shared-library paths, and parses symbol metadata
