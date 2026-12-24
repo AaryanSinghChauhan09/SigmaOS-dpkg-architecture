@@ -89,11 +89,11 @@ systems:
 
 ## What's next
 
-- **Declared maturity:** `Verified`
+- **Declared maturity:** `Implemented`
 - **Next milestone:** perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset
 - **Test evidence:** 6 integration tests; differential harness vs real dpkg-architecture 1.22.6: 375/375 scenarios byte-identical (stdout/stderr/rc) across commands, options, env vars, -c exec semantics, and DPKG_DATADIR custom tables; tests/build-deb.sh PASS
 - Declared next milestone: perl hash-order env output (inherently unmatchable); exotic table regex dialect beyond the implemented subset
-- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 <!-- sigmaos-whats-next:end -->
