@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-architecture
 - **Description:** Resolves build, host, and target architecture names, GNU tuples, and multiarch paths
-- **Implementation:** Rust — 4 source file(s), ~5127 LOC + 3 shell script(s), ~205 LOC
+- **Implementation:** Rust — 4 source file(s), ~5127 LOC + 3 shell script(s), ~248 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
