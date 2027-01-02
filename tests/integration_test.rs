@@ -78,7 +78,7 @@ fn query_equal_is_and_list_known() {
     // hyphenated arch names: wildcard arch part may itself contain '-'
     let w2 = bin()
         .arg("-W")
-        .arg("any-kfreebsd-amd64")
+        .arg("any-musl-linux-amd64")
         .arg("-L")
         .output()
         .unwrap();
@@ -86,7 +86,7 @@ fn query_equal_is_and_list_known() {
         String::from_utf8_lossy(&w2.stdout)
             .lines()
             .collect::<Vec<_>>(),
-        vec!["kfreebsd-amd64"]
+        vec!["musl-linux-amd64"]
     );
 }
 
