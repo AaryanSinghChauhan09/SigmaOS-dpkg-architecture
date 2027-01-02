@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-architecture
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-architecture — Development Plan
 - [dpkg-architecture_Wiki](dpkg-architecture_Wiki.md) — SigmaOS-dpkg-architecture Component Wiki
 
 ## Fleet
